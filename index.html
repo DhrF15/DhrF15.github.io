@@ -121,6 +121,24 @@
   .flame.rim { box-shadow: 0 0 36px 12px rgba(140,190,255,.34), 0 -22px 60px 16px rgba(140,190,255,.18); filter: url(#fire2); }
   .flame.ink { box-shadow: 0 0 14px 5px #000, 0 -18px 32px 10px #000, 0 -4px 22px 8px #000; filter: url(#fire); }
   @media (prefers-reduced-motion: reduce) { .flame { filter: none; } }
+  .enter-btn {
+    font: inherit;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.85rem 2.8rem;
+    cursor: pointer;
+    transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .enter-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 0 24px rgba(140, 190, 255, 0.35);
+    transform: scale(1.04);
+  }
+  .enter-btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 </style>
 </head>
 <body>
@@ -142,7 +160,7 @@
   </defs>
 </svg>
   
-<div id="enter" role="button" tabindex="0">enter</div>
+<div id="enter"><button type="button" class="enter-btn">enter</button></div>
 
 <video id="bg" src="https://res.cloudinary.com/fn3wz8wi/video/upload/v1796415988/lara_croft_edit.mp4" loop muted playsinline preload="auto"></video>
 <div class="shade"></div>
