@@ -115,10 +115,33 @@
   body.entered #mute { opacity: 1; }
 
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Black flames around the card */
+  .card { position: relative; background: rgba(6, 8, 12, 0.62); }
+  .flame { position: absolute; inset: -4px; border-radius: 26px; z-index: -1; pointer-events: none; }
+  .flame.rim { box-shadow: 0 0 36px 12px rgba(140,190,255,.34), 0 -22px 60px 16px rgba(140,190,255,.18); filter: url(#fire2); }
+  .flame.ink { box-shadow: 0 0 14px 5px #000, 0 -18px 32px 10px #000, 0 -4px 22px 8px #000; filter: url(#fire); }
+  @media (prefers-reduced-motion: reduce) { .flame { filter: none; } }
 </style>
 </head>
 <body>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="fire" x="-40%" y="-50%" width="180%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.05" numOctaves="2" seed="3" result="n">
+        <animate attributeName="baseFrequency" dur="7s" values="0.015 0.05;0.022 0.08;0.015 0.05" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="fire2" x="-40%" y="-50%" width="180%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="11" result="n">
+        <animate attributeName="baseFrequency" dur="9s" values="0.012 0.04;0.02 0.07;0.012 0.04" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="48" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+  
 <div id="enter" role="button" tabindex="0">enter</div>
 
 <video id="bg" src="https://res.cloudinary.com/fn3wz8wi/video/upload/v1796415988/lara_croft_edit.mp4" loop muted playsinline preload="auto"></video>
@@ -126,6 +149,8 @@
 
 <main>
   <section class="card">
+    <span class="flame rim"></span>
+<span class="flame ink"></span>
     <img class="avatar" src="smoke.jpg" alt="DhR profile picture">
     <h1>DhR</h1>
     <p class="joined">joined 2001/11/10</p>
